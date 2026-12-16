@@ -20,7 +20,10 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Router />
+        {import.meta.env.MODE === "demo" ? <>
+          <div role="status" style={{position:'fixed',bottom:0,left:0,right:0,zIndex:100,background:'#272118',color:'white',textAlign:'center',padding:8}}>Portfolio demo · Forms are simulated. No reservations are sent.</div>
+          <Home />
+        </> : <Router />}
       </TooltipProvider>
     </QueryClientProvider>
   );

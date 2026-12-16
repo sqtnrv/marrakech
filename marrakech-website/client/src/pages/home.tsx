@@ -40,13 +40,14 @@ export default function Home() {
   // Mutations
   const cafeReservationMutation = useMutation({
     mutationFn: async (data: CafeReservationForm) => {
+      if (import.meta.env.MODE === "demo") return { demo: true };
       const response = await apiRequest('POST', '/api/cafe-reservations', data);
       return response.json();
     },
     onSuccess: () => {
       toast({
-        title: "Reservation Confirmed!",
-        description: "Your café table has been reserved. We look forward to serving you.",
+        title: import.meta.env.MODE === "demo" ? "Demo completed" : "Reservation Confirmed!",
+        description: import.meta.env.MODE === "demo" ? "No reservation was sent." : "Your café table has been reserved. We look forward to serving you.",
       });
       cafeForm.reset();
     },
@@ -61,13 +62,14 @@ export default function Home() {
 
   const apartmentBookingMutation = useMutation({
     mutationFn: async (data: ApartmentBookingForm) => {
+      if (import.meta.env.MODE === "demo") return { demo: true };
       const response = await apiRequest('POST', '/api/apartment-bookings', data);
       return response.json();
     },
     onSuccess: () => {
       toast({
-        title: "Booking Confirmed!",
-        description: "Your luxury apartment has been booked. Check your email for confirmation details.",
+        title: import.meta.env.MODE === "demo" ? "Demo completed" : "Booking Confirmed!",
+        description: import.meta.env.MODE === "demo" ? "No booking was sent." : "Your luxury apartment has been booked. Check your email for confirmation details.",
       });
       apartmentForm.reset();
     },
