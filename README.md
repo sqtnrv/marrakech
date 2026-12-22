@@ -24,3 +24,18 @@ Open http://127.0.0.1:5000/ for the local version. Restarting the process clears
 - `npm run build:demo` generates the static preview in `../docs/`. Commit that directory alongside UI changes for GitHub Pages.
 
 The main form logic lives in [home.tsx](marrakech-website/client/src/pages/home.tsx). See [server routes](marrakech-website/server/routes.ts) and [storage](marrakech-website/server/storage.ts) for local behavior.
+
+## Exercise the local API
+
+With the local server running, use a second terminal to create a fictional café reservation and read it back.
+
+```sh
+curl -fsS http://127.0.0.1:5000/api/cafe-reservations \
+  -H 'Content-Type: application/json' \
+  -d '{"date":"2030-04-12","time":"09:30","partySize":2}'
+curl -fsS http://127.0.0.1:5000/api/cafe-reservations
+```
+
+The POST returns the saved object with an ID and creation time. GET returns the entire collection. Sending an empty object returns HTTP 400 and leaves the list unchanged. Restart the server to clear the examples.
+
+To exercise both booking endpoints without a running server, run `node --import tsx --test tests/*.test.ts` from `marrakech-website`. Tests use a temporary loopback port and in-memory records.
