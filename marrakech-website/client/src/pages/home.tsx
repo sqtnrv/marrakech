@@ -221,7 +221,7 @@ export default function Home() {
             Coffee. Comfort. Culture.
           </p>
           {/* Arabic calligraphy */}
-          <div className="text-3xl md:text-4xl text-red-200 mb-6 font-medium luxury-text-shadow">
+          <div dir="rtl" lang="ar" className="text-3xl md:text-4xl text-red-200 mb-6 font-medium luxury-text-shadow">
             القهوة والراحة والثقافة
           </div>
           <Button
@@ -273,7 +273,7 @@ export default function Home() {
               />
               <div className="relative z-10 p-8 h-full flex flex-col justify-end bg-gradient-to-t from-black/80 to-transparent">
                 <h3 className="text-2xl font-bold text-white mb-4">Arabic Calligraphy</h3>
-                <p className="text-4xl text-red-200 mb-4">الضيافة فن</p>
+                <p dir="rtl" lang="ar" className="text-4xl text-red-200 mb-4">الضيافة فن</p>
                 <p className="text-red-100">Hospitality is an art - discover authentic Moroccan culture</p>
               </div>
             </div>
@@ -367,6 +367,7 @@ export default function Home() {
           <div className="flex justify-center mb-8">
             <div className="bg-red-900 rounded-full p-1">
               <Button
+                aria-pressed={bookingMode === "cafe"}
                 onClick={() => setBookingMode('cafe')}
                 className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
                   bookingMode === 'cafe' 
@@ -377,6 +378,7 @@ export default function Home() {
                 Reserve Café Table
               </Button>
               <Button
+                aria-pressed={bookingMode === "apartment"}
                 onClick={() => setBookingMode('apartment')}
                 className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
                   bookingMode === 'apartment' 
@@ -395,7 +397,7 @@ export default function Home() {
             {/* Cafe Booking Form */}
             {bookingMode === 'cafe' && (
               <Form {...cafeForm}>
-                <form onSubmit={cafeForm.handleSubmit(onCafeSubmit)} className="space-y-6">
+                <form aria-label="Café reservation" onSubmit={cafeForm.handleSubmit(onCafeSubmit)} className="space-y-6">
                   <div className="grid md:grid-cols-3 gap-6">
                     <FormField
                       control={cafeForm.control}
@@ -502,7 +504,7 @@ export default function Home() {
             {/* Apartment Booking Form */}
             {bookingMode === 'apartment' && (
               <Form {...apartmentForm}>
-                <form onSubmit={apartmentForm.handleSubmit(onApartmentSubmit)} className="space-y-6">
+                <form aria-label="Apartment booking" onSubmit={apartmentForm.handleSubmit(onApartmentSubmit)} className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-6">
                     <FormField
                       control={apartmentForm.control}
@@ -668,7 +670,7 @@ export default function Home() {
               Where traditional Moroccan hospitality meets modern luxury. 
               Experience the authentic flavors and culture of Marrakech in our carefully curated spaces.
             </p>
-            <div className="text-2xl text-amber-200 mb-6">
+            <div dir="rtl" lang="ar" className="text-2xl text-amber-200 mb-6">
               مرحبا بكم في مراكش
             </div>
             <div className="flex justify-center space-x-8 text-amber-300">
